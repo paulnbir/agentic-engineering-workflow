@@ -2,11 +2,11 @@
 
 **Pavel Biriukov · Senior Backend Engineer & Technical Lead**
 
-A sanitized sample of the Codex guardrails I use in my development workflow. It is a small engineering case study, not a universal agent framework or a benchmark.
+I regularly use Codex, Claude Code and Antigravity in my development work. This repository presents a sanitized sample of the guardrails I use specifically with Codex. It is a small engineering case study, not a universal agent framework or a benchmark.
 
 ## The problem
 
-I use AI coding agents for backend development. I initially experimented with a hierarchical setup that selected models, routed tasks to specialized workers, and added review stages. It looked systematic, but in practice unnecessary fan-out consumed the available usage budget quickly. More agents did not inherently mean better results.
+My experiments described here focused specifically on Codex. I initially experimented with a hierarchical setup that selected models, routed tasks to specialized workers, and added review stages. It looked systematic, but in practice unnecessary fan-out consumed the available usage budget quickly. More agents did not inherently mean better results.
 
 I moved toward a leaner baseline. The main agent owns a task; specialized instructions are used only where they help. Independent delegation is a deliberate decision based on scope, risk, available context and expected value.
 
@@ -25,6 +25,8 @@ I moved toward a leaner baseline. The main agent owns a task; specialized instru
 The full migration used in my environment manages configuration, instructions and skills across macOS and Linux. For this public sample I have removed filesystem operations, historical fingerprints and personal or project-specific settings. The example configuration is disabled for parallel workers by default; delegation can be enabled deliberately when justified and supported by the runtime.
 
 ## Why engineering judgment still matters
+
+My current direction is toward specification-driven development (SDD): clarify the expected behavior, constraints and acceptance criteria before implementation, then use them to guide development and verification. I view this as a direction for refining my workflow, not a claim of adopting a particular SDD framework.
 
 I apply the same engineering principles whether a human or an agent writes the code:
 
