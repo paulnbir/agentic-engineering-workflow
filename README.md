@@ -4,6 +4,17 @@
 
 I regularly use Codex, Claude Code and Antigravity in my development work. This repository presents a sanitized sample of the guardrails I use specifically with Codex. It is a small engineering case study, not a universal agent framework or a benchmark.
 
+## How I develop new features
+
+I use specification-driven development (SDD) for new functionality in my current backend work.
+
+1. **Requirements.** Review the supplied requirements, or formulate them if they are missing.
+2. **Specification.** Use an AI agent to turn those requirements into a specification.
+3. **Review.** Check and refine the specification before moving to implementation.
+4. **Implementation.** Use the reviewed specification to guide agent-assisted development.
+
+I can use different agents at different stages, including agents from different vendors. The reviewed specification gives them a shared reference, rather than making the process dependent on a single agent session. This is my working approach, not a claim of using a particular SDD framework.
+
 ## The problem
 
 My experiments described here focused specifically on Codex. I initially experimented with a hierarchical setup that selected models, routed tasks to specialized workers, and added review stages. It looked systematic, but in practice unnecessary fan-out consumed the available usage budget quickly. More agents did not inherently mean better results.
@@ -25,8 +36,6 @@ I moved toward a leaner baseline. The main agent owns a task; specialized instru
 The full migration used in my environment manages configuration, instructions and skills across macOS and Linux. For this public sample I have removed filesystem operations, historical fingerprints and personal or project-specific settings. The example configuration is disabled for parallel workers by default; delegation can be enabled deliberately when justified and supported by the runtime.
 
 ## Why engineering judgment still matters
-
-My current direction is toward specification-driven development (SDD): clarify the expected behavior, constraints and acceptance criteria before implementation, then use them to guide development and verification. I view this as a direction for refining my workflow, not a claim of adopting a particular SDD framework.
 
 I apply the same engineering principles whether a human or an agent writes the code:
 
