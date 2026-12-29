@@ -1,0 +1,6 @@
+interface:
+  display_name: "Controlled delegation"
+  short_description: "Bound explicitly authorized subagent work"
+  default_prompt: "Apply controlled delegation to the explicitly authorized task."
+policy:
+  allow_implicit_invocation: false
